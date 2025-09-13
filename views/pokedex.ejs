@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Pokédex</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body class="container">
+
+    <h1 class="center-align">Registra un Nuevo Pokémon</h1>
+
+    <div class="row">
+        <form class="col s12" action="/pokedex/add" method="POST">
+            <div class="row">
+                <div class="input-field col s6">
+                    <input id="nombre" name="nombre" type="text" class="validate" required>
+                    <label for="nombre">Nombre del Pokémon</label>
+                </div>
+                <div class="input-field col s6">
+                    <input id="numero" name="numero" type="number" class="validate" required>
+                    <label for="numero">Número en la Pokédex</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="input-field col s6">
+                    <input id="tipo1" name="tipo1" type="text" class="validate" required>
+                    <label for="tipo1">Tipo 1</label>
+                </div>
+                <div class="input-field col s6">
+                    <input id="tipo2" name="tipo2" type="text" class="validate">
+                    <label for="tipo2">Tipo 2 (Opcional)</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="input-field col s12">
+                    <input id="region" name="region" type="text" class="validate" required>
+                    <label for="region">Región de Origen</label>
+                </div>
+            </div>
+            <button class="btn waves-effect waves-light" type="submit">
+                Registrar <i class="material-icons right">send</i>
+            </button>
+            <a href="/" class="btn grey">Volver al Inicio</a>
+        </form>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="center-align">Pokémon Registrados</h2>
+
+    <table class="striped centered responsive-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nombre</th>
+                <th>Tipo 1</th>
+                <th>Tipo 2</th>
+                <th>Región</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (pokemons.length> 0) { %>
+                <% pokemons.forEach(pokemon=> { %>
+                    <tr>
+                        <td>
+                            <%= pokemon.numero %>
+                        </td>
+                        <td>
+                            <%= pokemon.nombre %>
+                        </td>
+                        <td>
+                            <%= pokemon.tipo1 %>
+                        </td>
+                        <td>
+                            <%= pokemon.tipo2 %>
+                        </td>
+                        <td>
+                            <%= pokemon.region %>
+                        </td>
+                    </tr>
+                    <% }) %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="5">Aún no has registrado ningún Pokémon.</td>
+                            </tr>
+                            <% } %>
+        </tbody>
+    </table>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+
+</html>
